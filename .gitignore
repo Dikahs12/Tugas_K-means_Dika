@@ -1,0 +1,17 @@
+# Binary hasil kompilasi
+bin/
+
+# Dataset mentah dan ekstraksi skala besar (dapat dibuat ulang via run_pipeline.sh)
+data/*.csv
+
+# Output per-baris (1 juta baris) & artefak profiling berukuran besar
+output/cluster_assignments.csv
+output/assign_*.csv
+output/profile_tmp/
+output/*.nsys-rep
+output/*.sqlite
+
+# File sistem & cache
+.DS_Store
+*.swp
+__pycache__/

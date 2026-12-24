@@ -1,0 +1,4 @@
+mode,iterations,h2d_ms,kernel_ms,d2h_ms,total_ms,speedup_total,speedup_kernel,sse_zscore
+CPU_Serial,5,0.0000,68.5304,0.0000,68.5304,1.0000,1.0000,46313.2794
+GPU_CUDA_Naive,5,2.0240,5.4155,1.0196,8.4591,8.1014,12.6545,46313.2815
+GPU_CUDA_SharedMem,5,2.3101,1.7234,1.1255,5.1590,13.2836,39.7648,46313.2794

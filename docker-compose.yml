@@ -1,0 +1,95 @@
+name: smartgrid_dika
+
+services:
+  pg_shard_sumatera_dika:
+    image: postgres:16
+    container_name: pg_shard_sumatera_dika
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: smartgrid_db
+      POSTGRES_USER: dika_admin
+      POSTGRES_PASSWORD: dikapass
+    command:
+      - postgres
+      - -c
+      - wal_level=logical
+      - -c
+      - max_replication_slots=10
+      - -c
+      - max_wal_senders=10
+    ports:
+      - "5451:5432"
+    volumes:
+      - vol_pg_sumatera_dika:/var/lib/postgresql/data
+    networks:
+      - net_smartgrid_dika
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U dika_admin -d smartgrid_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  pg_shard_jawabali_dika:
+    image: postgres:16
+    container_name: pg_shard_jawabali_dika
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: smartgrid_db
+      POSTGRES_USER: dika_admin
+      POSTGRES_PASSWORD: dikapass
+    command:
+      - postgres
+      - -c
+      - wal_level=logical
+      - -c
+      - max_replication_slots=10
+      - -c
+      - max_wal_senders=10
+    ports:
+      - "5452:5432"
+    volumes:
+      - vol_pg_jawabali_dika:/var/lib/postgresql/data
+    networks:
+      - net_smartgrid_dika
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U dika_admin -d smartgrid_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  pg_shard_indotim_dika:
+    image: postgres:16
+    container_name: pg_shard_indotim_dika
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: smartgrid_db
+      POSTGRES_USER: dika_admin
+      POSTGRES_PASSWORD: dikapass
+    command:
+      - postgres
+      - -c
+      - wal_level=logical
+      - -c
+      - max_replication_slots=10
+      - -c
+      - max_wal_senders=10
+    ports:
+      - "5453:5432"
+    volumes:
+      - vol_pg_indotim_dika:/var/lib/postgresql/data
+    networks:
+      - net_smartgrid_dika
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U dika_admin -d smartgrid_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  vol_pg_sumatera_dika:
+  vol_pg_jawabali_dika:
+  vol_pg_indotim_dika:
+
+networks:
+  net_smartgrid_dika:
+    driver: bridge
